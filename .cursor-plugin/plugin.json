@@ -1,0 +1,41 @@
+{
+  "name": "geloky",
+  "displayName": "Geloky Geocoding",
+  "version": "1.0.0",
+  "minClientVersions": {
+    "cursor": "3.13.0"
+  },
+  "description": "Coordinates for your addresses, up to 50 a call. The street address at any latitude/longitude point. Road distance and travel time, routes through up to 25 stops, and the nearest of your locations for each customer. $0.001 per lookup, paid from your Geloky API wallet.",
+  "author": {
+    "name": "Geloky",
+    "email": "hello@geloky.com"
+  },
+  "homepage": "https://geloky.com/help-api#mcp",
+  "repository": "https://github.com/geloky/geloky-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "geocoding",
+    "reverse-geocoding",
+    "addresses",
+    "coordinates",
+    "latitude-longitude",
+    "distance",
+    "routing",
+    "maps",
+    "mcp"
+  ],
+  "category": "integrations",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "GELOKY_API_KEY": {
+        "type": "string",
+        "title": "Geloky API key",
+        "description": "From the API tab of your Geloky dashboard: https://geloky.com/dashboard/tab/api. Lookups are paid from this key's wallet."
+      }
+    },
+    "required": ["GELOKY_API_KEY"]
+  },
+  "mcpServers": "./mcp.json"
+}

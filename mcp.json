@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "geloky": {
+      "type": "http",
+      "url": "https://geloky.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${GELOKY_API_KEY}"
+      }
+    }
+  }
+}
