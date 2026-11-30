@@ -1,13 +1,13 @@
 # Geloky plugin for Claude Code
 
 This plugin connects Claude Code to [Geloky](https://geloky.com)'s MCP server. Ask for the coordinates of a list of
-addresses, the street address at a point, the road distance between two places, a route through several stops, or the
-nearest of your stores for each customer, and Claude calls Geloky's tools. Every lookup is paid from your Geloky API
-wallet, $0.001 each.
+addresses, the street address at a point, the road distance between two places, a route through several stops, the
+nearest of your stores for each customer, or the US ZIP codes within a radius of a place, and Claude calls Geloky's
+tools. Every lookup is paid from your Geloky API wallet, $0.001 each.
 
 ## What it adds
 
-**Geloky's MCP server**, `https://geloky.com/mcp`, with eight tools:
+**Geloky's MCP server**, `https://geloky.com/mcp`, with nine tools:
 
 | Tool | What it does | Cost |
 | --- | --- | --- |
@@ -18,6 +18,7 @@ wallet, $0.001 each.
 | `distance` | Road distance and travel time between two places, or the straight line | $0.001, plus $0.001 per address looked up |
 | `route` | A road route through 2 to 25 stops in order, with every leg and the total | $0.001 per leg, plus $0.001 per address |
 | `nearest_location` | The nearest of up to 500 locations for each of up to 50 customers | $0.003 per customer by road, $0.001 in a straight line, plus $0.001 per address |
+| `zip_codes_within_radius` | Every US ZIP code within up to 100 miles of each of up to 50 places (ZIP codes, addresses or points), nearest first, with city, state, distance and population; up to 500 a place | $0.001 per place found, plus $0.001 per address |
 | `account_balance` | What is left in your API wallet | Free |
 
 With `extra_columns`, the four geocoding tools also return the time zone and, in the US, the county, census tract,
@@ -51,8 +52,10 @@ Configure.
 
 - $0.001 per lookup: each address, point, distance and route leg. `nearest_location` costs $0.003 per customer by
   road, because it compares the 3 closest locations by road.
-- An address that `geocode` or `batch_geocode` doesn't find still costs $0.001. In `distance`, `route` and
-  `nearest_location`, nothing is charged for a place that isn't found.
+- `zip_codes_within_radius` costs $0.001 per place, however many ZIP codes are in its radius, plus $0.001 for each
+  different address it looks up. A ZIP code or a point needs no lookup.
+- An address that `geocode` or `batch_geocode` doesn't find still costs $0.001. In `distance`, `route`,
+  `nearest_location` and `zip_codes_within_radius`, nothing is charged for a place that isn't found.
 - A call fails at no charge when the wallet can't pay for all of it. `account_balance` is free.
 - No monthly fee. The full price list is at [geloky.com/price-api](https://geloky.com/price-api).
 

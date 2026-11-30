@@ -11,7 +11,7 @@
     {
       "name": "geloky",
       "source": "./",
-      "description": "Coordinates for your addresses, the street address at a point, road distances, multi-stop routes and the nearest of your locations for each customer. $0.001 per lookup from your Geloky API wallet."
+      "description": "Coordinates for your addresses, the street address at a point, road distances, multi-stop routes, the nearest of your locations for each customer and the US ZIP codes within a radius. $0.001 per lookup from your Geloky API wallet."
     }
   ]
 }
